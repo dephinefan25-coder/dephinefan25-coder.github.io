@@ -150,6 +150,13 @@ h2:focus { outline: none; }
 .projects > .card.f-pm, .cs-intro.f-pm { --bg1: #d9e2f0; --bg2: #e8eef6; --bg3: #f4f6f9; --acc: #3b5a8c; --dark: #1f3557; --bar1: #1f3557; --bar2: #5a7fc0; }
 .projects > .card.f-ship, .cs-intro.f-ship { --bg1: #f0dde4; --bg2: #f6e9ed; --bg3: #faf4f4; --acc: #9a4769; --dark: #5e2440; --bar1: #5e2440; --bar2: #c0618a; }
 .projects > .card.f-pbi, .cs-intro.f-pbi { --bg1: #e4dcf1; --bg2: #eee8f6; --bg3: #f6f3f9; --acc: #6b4c9a; --dark: #4b3270; --bar1: #4b3270; --bar2: #8a6cc0; }
+.projects > .card.f-air, .cs-intro.f-air { --bg1: #f6dccf; --bg2: #f9e8df; --bg3: #fbf4ef; --acc: #b0533a; --dark: #6e2e1d; --bar1: #6e2e1d; --bar2: #e07a5a; }
+.mock-range { display: grid; gap: 10px; margin-bottom: 12px; }
+.mock-range > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 10px; font-size: 13px; }
+.mock-range .trk { position: relative; height: 12px; border-radius: 2px; background: #eef0f2; }
+.mock-range .trk i { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); border-radius: 2px; background: linear-gradient(90deg, var(--bar2), var(--bar1)); }
+.mock-range .trk b { position: absolute; top: -3px; bottom: -3px; left: var(--t); width: 2px; background: var(--ink); }
+.mock-range small { grid-column: 2; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: -6px; }
 .mock-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid var(--line); }
 .projects > .card.f-factory, .cs-intro.f-factory { --bg1: #f2e2cc; --bg2: #f7ecdd; --bg3: #faf5ec; --acc: #9a6224; --dark: #7a4518; --bar1: #7a4518; --bar2: #d48a3c; }
 .feature .f-text { display: flex; flex-direction: column; gap: 9px; }
@@ -518,9 +525,32 @@ footer { margin-block: 64px 40px; font-size: 11px; letter-spacing: .14em; text-t
             <div class="mock-foot"><span>Sample data for demo purposes only</span><span>6 platforms</span></div>
           </div>
         </article>
+        <article class="card feature f-air">
+          <div class="f-text">
+            <div class="f-eyebrow"><span class="f-num">03</span>UW · Machine Learning App</div>
+            <h3><a href="#airbnb-pricing">A pricing advisor for Seattle Airbnb hosts</a></h3>
+            <p class="kicker">A live web tool that tells Seattle hosts what to charge: a nightly price range for the regular season and summer, the top reasons behind it, and similar listings nearby.</p>
+            <div class="links"><a href="#airbnb-pricing">Read the project ›</a><a href="https://seattle-airbnb-pricing-advisor.streamlit.app/" target="_blank" rel="noopener">Live demo ↗</a></div>
+          </div>
+          <div class="f-mock" aria-hidden="true">
+            <div class="mock-head"><span>Typical price error per listing</span><b>18% lower</b></div>
+            <div class="mock-bars">
+              <div><span>Baseline</span><i class="muted" style="--w:31%"></i><em>$101</em></div>
+              <div><span>Our tool</span><i style="--w:25.2%"></i><em>$82</em></div>
+            </div>
+            <div class="mock-label" style="margin-top:14px">Example suggested range, per night</div>
+            <div class="mock-range">
+              <div><span>Regular</span><span class="trk"><i style="--l:18.6%;--w:47.1%"></i><b style="--t:34.3%"></b></span></div>
+              <div><small>$165 – $330 · typical $220</small></div>
+              <div><span>Summer</span><span class="trk"><i style="--l:28.6%;--w:58.6%"></i><b style="--t:48.6%"></b></span></div>
+              <div><small>$200 – $405 · typical $270</small></div>
+            </div>
+            <div class="mock-stats"><div><b>78%</b><span>real prices inside the range</span></div><div><b>$190</b><span>median range width (baseline $235)</span></div><div><b>10,146</b><span>Seattle listings</span></div></div>
+          </div>
+        </article>
         <article class="card feature f-ship">
           <div class="f-text">
-            <div class="f-eyebrow"><span class="f-num">03</span>UW · Machine Learning</div>
+            <div class="f-eyebrow"><span class="f-num">04</span>UW · Machine Learning</div>
             <h3><a href="#checkout-spend">Predicting shopper spending with Lasso regression</a></h3>
             <p class="kicker">Built a regression model that predicts each shopper's checkout spend, so free shipping goes only to shoppers likely to spend $150 or more.</p>
             <div class="links"><a href="#checkout-spend">Read the project ›</a><a href="https://github.com/dephinefan25-coder/dephinefan25-coder.github.io/blob/main/projects/checkout-spend-prediction.ipynb" target="_blank" rel="noopener">Code ↗</a></div>
@@ -538,7 +568,7 @@ footer { margin-block: 64px 40px; font-size: 11px; letter-spacing: .14em; text-t
         </article>
         <article class="card feature f-factory">
           <div class="f-text">
-            <div class="f-eyebrow"><span class="f-num">04</span>UW · Supply Chain &amp; Ops</div>
+            <div class="f-eyebrow"><span class="f-num">05</span>UW · Supply Chain &amp; Ops</div>
             <h3><a href="#littlefield-operations">Running a factory for 268 days and finishing No.&nbsp;1</a></h3>
             <p class="kicker">Ran a simulated electronics factory for 268 days, using queueing, inventory and newsvendor models to set machines, contracts and orders.</p>
             <div class="links"><a href="#littlefield-operations">Read the project ›</a></div>
@@ -556,7 +586,7 @@ footer { margin-block: 64px 40px; font-size: 11px; letter-spacing: .14em; text-t
         </article>
         <article class="card feature f-ev">
           <div class="f-text">
-            <div class="f-eyebrow"><span class="f-num">05</span>UW · SQL &amp; Data Analysis</div>
+            <div class="f-eyebrow"><span class="f-num">06</span>UW · SQL &amp; Data Analysis</div>
             <h3><a href="#ev-adoption">Mapping Washington EV adoption with SQL</a></h3>
             <p class="kicker">Cleaned and joined four public datasets in MySQL to see which counties are going electric, what they buy, and whether income matters.</p>
             <div class="links"><a href="#ev-adoption">Read the project ›</a><a href="https://github.com/dephinefan25-coder/dephinefan25-coder.github.io/tree/main/projects/ev-adoption" target="_blank" rel="noopener">Data &amp; code ↗</a></div>
@@ -860,11 +890,143 @@ footer { margin-block: 64px 40px; font-size: 11px; letter-spacing: .14em; text-t
       <nav class="cs-pager" aria-label="More projects">
         <a class="pg-prev" href="#anaplan-migration"><span>← Previous project</span><b>Project Management System Migration</b></a>
         <a class="pg-all" href="#projects">All projects</a>
+        <a class="pg-next" href="#airbnb-pricing"><span>Next project →</span><b>Seattle Airbnb Pricing Advisor</b></a>
+      </nav>
+    </section>
+
+    <!-- ===== 项目 Seattle Airbnb 定价工具（从 Projects 进入） ===== -->
+    <section id="airbnb-pricing" class="view detail" hidden>
+      <a class="back" href="#projects">← Back to projects</a>
+
+      <h2>Seattle Airbnb Pricing Advisor <span class="label">Case study · UW Business Analytics</span></h2>
+      <div class="cs-intro f-air">
+        <div class="cs-intro-text">
+          <p class="cs-lede">A team-built web tool that helps Seattle Airbnb hosts set a nightly price. It checks whether a host's price is too high, too low or reasonable, or suggests a range for the regular season and for summer, with the reasons behind it and five similar listings nearby. On hosts the model never saw, it cut typical price error from $101 to $82.</p>
+          <div class="cs-meta">
+            <div><span class="label">Team</span>Five MSBA classmates</div>
+            <div><span class="label">Data</span>Inside Airbnb Seattle, June and September 2026 snapshots</div>
+            <div><span class="label">Methods</span>LightGBM quantile and Huber models, conformal calibration, SHAP</div>
+            <div><span class="label">Tools</span>Python, pandas, LightGBM, Streamlit</div>
+          </div>
+        </div>
+      <div class="f-mock" aria-hidden="true">
+        <div class="mock-head"><span>Typical price error per listing</span><b>18% lower</b></div>
+        <div class="mock-bars">
+          <div><span>Baseline</span><i class="muted" style="--w:31%"></i><em>$101</em></div>
+          <div><span>Our tool</span><i style="--w:25.2%"></i><em>$82</em></div>
+        </div>
+        <div class="mock-label" style="margin-top:14px">Example suggested range, per night</div>
+        <div class="mock-range">
+          <div><span>Regular</span><span class="trk"><i style="--l:18.6%;--w:47.1%"></i><b style="--t:34.3%"></b></span></div>
+          <div><small>$165 – $330 · typical $220</small></div>
+          <div><span>Summer</span><span class="trk"><i style="--l:28.6%;--w:58.6%"></i><b style="--t:48.6%"></b></span></div>
+          <div><small>$200 – $405 · typical $270</small></div>
+        </div>
+        <div class="mock-stats"><div><b>78%</b><span>real prices inside the range</span></div><div><b>$190</b><span>median range width (baseline $235)</span></div><div><b>10,146</b><span>Seattle listings</span></div></div>
+      </div>
+      </div>
+
+      <div class="cs-links"><a href="https://seattle-airbnb-pricing-advisor.streamlit.app/" target="_blank" rel="noopener">Try the live demo ↗</a><a href="https://github.com/dephinefan25-coder/dephinefan25-coder.github.io/blob/main/projects/airbnb-pricing/seattle_airbnb_pricing_advisor.ipynb" target="_blank" rel="noopener">View the code on GitHub ↗</a></div>
+
+      <div class="cs-block">
+        <h3>The problem</h3>
+        <p>"What should I charge?" is the first question every new host asks. Price too high and the home sits empty; too low and the host leaves money on the table. About 55% of Seattle listings belong to hosts with just one or two homes, and someone whose home has never been rented has no reviews or bookings to go on, so most scroll through nearby listings and guess. That careful do-it-yourself estimate, the median price of similar homes in the same area, is off by about $101 a night. The team set out to build a tool that does better and explains its answer in plain words.</p>
+      </div>
+
+      <div class="cs-block">
+        <h3>What the team did</h3>
+        <div class="timeline">
+          <article class="entry">
+            <div class="when">Prepare the data</div>
+            <div>
+              <h3>Cleaned two snapshots into one table</h3>
+              <ul>
+                <li>Combined the June and September 2026 Inside Airbnb snapshots (about 7,700 listings each) with a season column, then removed inactive listings, hotel rooms, monthly rentals and long-stay quotes, leaving 10,146 rows</li>
+                <li>Built 51 inputs across location, size, amenities, description words, reviews, host details and booking activity</li>
+                <li>Matched 4,237 homes listed in both months: the same home asked a median 21% more in June</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Test fairly</div>
+            <div>
+              <h3>Split by host, not by listing</h3>
+              <ul>
+                <li>Held back 20% of hosts, with all their listings, as a test set, so near-copies from one host never sat on both sides</li>
+                <li>Tuned with 5-fold cross-validation grouped by host and set aside a separate calibration group</li>
+                <li>Set the bar with a baseline any host could work out alone: the median and 10th to 90th percentile price of similar homes in the same area</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Build the range</div>
+            <div>
+              <h3>Three models make one price range</h3>
+              <ul>
+                <li>Trained LightGBM on log(price): 10th and 90th percentile models give the range, and a Huber-loss model gives the typical price so a few odd listings cannot pull it too far</li>
+                <li>Calibrated the range per room type with conformal prediction so about 80% of real prices fall inside it</li>
+                <li>Compared XGBoost, CatBoost, random forest and model averages; all were within 1–2%, so the team kept LightGBM</li>
+              </ul>
+              <figure class="cs-figure" style="max-width: 640px">
+                <img src="photos/airbnb-range-check.png" alt="Chart of predicted price ranges for 30 random test listings, with the real price shown as a green dot when inside the range and red when outside; 20 of 30 fall inside" loading="lazy">
+                <figcaption class="cs-note">Predicted ranges for 30 random test listings. Green dots are real prices inside the range; across all test hosts, 78% fall inside.</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Price new homes</div>
+            <div>
+              <h3>Gave never-rented homes their own model</h3>
+              <ul>
+                <li>Booking activity is one of the strongest price signals, and the main model read a new host's "0 bookings" as an expensive home and priced it too high</li>
+                <li>Trained a second model on only the 38 inputs a person knows before the first guest; the tool switches to it automatically when there are no reviews or bookings</li>
+                <li>For homes with their history hidden, error fell from $94 to $87 and the range narrowed from $330 to $225 wide</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="when">Explain and ship</div>
+            <div>
+              <h3>Turned the model into a tool a host can use</h3>
+              <ul>
+                <li>Tested a summer model against a simple rule and kept the rule, which was more accurate: regular range × 1.22 for entire homes and × 1.16 for private rooms</li>
+                <li>Used SHAP values to show the top 3 reasons behind each price in plain words with a dollar amount, and a distance search to show 5 similar listings within a mile</li>
+                <li>Published the tool on Streamlit, where a host picks their home's details, can type a Seattle address and their own price, and gets an answer in seconds</li>
+              </ul>
+              <figure class="cs-figure" style="max-width: 520px">
+                <img src="photos/airbnb-price-drivers.png" alt="Four scatter plots of how features change the predicted price: more bedrooms and guests raise it, while more nights booked last year and more distance from downtown lower it" loading="lazy">
+                <figcaption class="cs-note">More bedrooms and guests raise the price; more booked nights and distance from downtown lower it.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="cs-block">
+        <h3>Outcome</h3>
+        <div class="cs-kpis" aria-label="Results">
+          <div><b>$101 → $82</b><span>typical price error, 18% lower than the baseline</span></div>
+          <div><b>78%</b><span>of real prices inside the range (baseline 74%)</span></div>
+          <div><b>$190</b><span>median range width, vs $235 for the baseline</span></div>
+          <div><b>1,764</b><span>test listings from hosts the model never saw</span></div>
+        </div>
+        <ul class="cs-list">
+          <li><b>Honest limits:</b> real brand-new listings ask 12–18% more than similar homes, so the error there is about $153; the tool advises new hosts not to start above the typical price</li>
+          <li><b>Weaker areas:</b> the range is less reliable in the University District and Northgate, so the tool shows real nearby listings next to it; shared rooms are not priced because there is too little data</li>
+          <li><b>Next step:</b> a 3-month pilot with first-time Seattle hosts, measuring days to first booking and earnings against hosts who price on their own</li>
+        </ul>
+      </div>
+
+      <p class="cs-note">A team project in the UW Foster MSBA. Data from Inside Airbnb; prices are listed asking prices, not booked prices. Not affiliated with Airbnb.</p>
+
+      <nav class="cs-pager" aria-label="More projects">
+        <a class="pg-prev" href="#pbi-cash-reporting"><span>← Previous project</span><b>Automated Portfolio Cash Reporting in Power BI</b></a>
+        <a class="pg-all" href="#projects">All projects</a>
         <a class="pg-next" href="#checkout-spend"><span>Next project →</span><b>Predicting Checkout Spend to Target Free Shipping</b></a>
       </nav>
     </section>
 
-    <section id="checkout-spend" class="view detail" hidden>
+        <section id="checkout-spend" class="view detail" hidden>
       <a class="back" href="#projects">← Back to projects</a>
 
       <h2>Predicting Checkout Spend to Target Free Shipping <span class="label">Case study · UW Business Analytics</span></h2>
@@ -985,7 +1147,7 @@ footer { margin-block: 64px 40px; font-size: 11px; letter-spacing: .14em; text-t
       <p class="cs-note">From the BUS AN 517 (ML/AI Methods and Applications) case study in the UW Foster MSBA. OmniShop is fictional and the data is synthetic; the analysis and recommendation are my own.</p>
 
       <nav class="cs-pager" aria-label="More projects">
-        <a class="pg-prev" href="#pbi-cash-reporting"><span>← Previous project</span><b>Automated Portfolio Cash Reporting in Power BI</b></a>
+        <a class="pg-prev" href="#airbnb-pricing"><span>← Previous project</span><b>Seattle Airbnb Pricing Advisor</b></a>
         <a class="pg-all" href="#projects">All projects</a>
         <a class="pg-next" href="#littlefield-operations"><span>Next project →</span><b>Factory Capacity and Inventory Strategy</b></a>
       </nav>
